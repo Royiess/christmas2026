@@ -3,26 +3,353 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>🎄 My Christmas Wishlist 2026</title>
-    <link rel="stylesheet" href="style.css">
+    <title>🎄 Mobby's Magical Christmas 2026 Wishlist 🎅</title>
+    <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-deep: #050b14;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --accent-red: #ef4444;
+            --accent-gold: #fbbf24;
+            --accent-green: #10b981;
+            --text-main: #f8fafc;
+            --border-glow: rgba(251, 191, 36, 0.3);
+        }
+
+        body.light-mode {
+            --bg-deep: #f0fdf4;
+            --card-bg: rgba(255, 255, 255, 0.85);
+            --text-main: #1e293b;
+            --border-glow: rgba(220, 38, 38, 0.3);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-deep);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            transition: background 0.5s ease, color 0.5s ease;
+            position: relative;
+        }
+
+        /* Snowflake Canvas Background */
+        #snow-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Top Bar Controls (Easter Eggs) */
+        .controls-bar {
+            position: fixed;
+            top: 15px;
+            right: 15px;
+            z-index: 100;
+            display: flex;
+            gap: 10px;
+        }
+
+        .control-btn {
+            background: var(--card-bg);
+            border: 1px solid var(--border-glow);
+            color: var(--text-main);
+            padding: 8px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            backdrop-filter: blur(10px);
+            transition: transform 0.2s, background 0.2s;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .control-btn:hover {
+            transform: scale(1.05);
+            background: var(--accent-red);
+            color: white;
+        }
+
+        /* Header Animation */
+        header {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 4rem 1rem 2rem 1rem;
+        }
+
+        header h1 {
+            font-family: 'Mountains of Christmas', cursive;
+            font-size: 3.5rem;
+            margin: 0;
+            color: var(--accent-red);
+            text-shadow: 0 0 20px rgba(239, 68, 68, 0.4);
+            animation: floatHeader 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes floatHeader {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-8px); }
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.85;
+            margin-top: 0.5rem;
+        }
+
+        /* Main Wishlist Container */
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 850px;
+            margin: 0 auto 4rem auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Category Cards */
+        .wish-category {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border-radius: 16px;
+            padding: 1.8rem;
+            margin-bottom: 1.8rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--border-glow);
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s;
+        }
+
+        .wish-category:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(251, 191, 36, 0.15);
+        }
+
+        .wish-category h2 {
+            font-family: 'Mountains of Christmas', cursive;
+            font-size: 2rem;
+            margin-top: 0;
+            color: var(--accent-gold);
+            border-bottom: 2px dashed rgba(251, 191, 36, 0.3);
+            padding-bottom: 0.5rem;
+        }
+
+        /* Wishlist Items */
+        ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            transition: background 0.2s;
+            border-radius: 8px;
+        }
+
+        li:hover {
+            background: rgba(255, 255, 255, 0.03);
+            padding-left: 10px;
+            padding-right: 10px;
+        }
+
+        li:last-child {
+            border-bottom: none;
+        }
+
+        .item-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* Interactive Checkboxes */
+        .wish-checkbox {
+            appearance: none;
+            width: 22px;
+            height: 22px;
+            border: 2px solid var(--accent-gold);
+            border-radius: 6px;
+            cursor: pointer;
+            display: grid;
+            place-content: center;
+            transition: all 0.2s ease;
+        }
+
+        .wish-checkbox::before {
+            content: "✓";
+            font-size: 14px;
+            color: white;
+            transform: scale(0);
+            transition: 0.2s transform cubic-bezier(0.12, 0.4, 0.29, 1.6);
+        }
+
+        .wish-checkbox:checked {
+            background-color: var(--accent-green);
+            border-color: var(--accent-green);
+        }
+
+        .wish-checkbox:checked::before {
+            transform: scale(1);
+        }
+
+        .wish-checkbox:checked + .item-name {
+            text-decoration: line-through;
+            opacity: 0.5;
+        }
+
+        .item-name {
+            font-size: 1.1rem;
+            transition: opacity 0.2s;
+        }
+
+        /* Priority Badges */
+        .priority {
+            font-size: 0.75rem;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .priority.high {
+            background-color: rgba(239, 68, 68, 0.2);
+            color: #fca5a5;
+            border: 1px solid rgba(239, 68, 68, 0.4);
+        }
+
+        .priority.medium {
+            background-color: rgba(245, 158, 11, 0.2);
+            color: #fde68a;
+            border: 1px solid rgba(245, 158, 11, 0.4);
+        }
+
+        .priority.low {
+            background-color: rgba(16, 185, 129, 0.2);
+            color: #a7f3d0;
+            border: 1px solid rgba(16, 185, 129, 0.4);
+        }
+
+        /* Secret Message Easter Egg Banner */
+        .secret-banner {
+            text-align: center;
+            margin: 2rem 0;
+            padding: 1rem;
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px dashed var(--accent-red);
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            transition: background 0.3s;
+        }
+
+        .secret-banner:hover {
+            background: rgba(239, 68, 68, 0.2);
+        }
+
+        /* Footer */
+        footer {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        /* Festive Lights Garland Animation at Top */
+        .garland {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 25px;
+            display: flex;
+            justify-content: space-around;
+            pointer-events: none;
+            z-index: 99;
+        }
+
+        .light-bulb {
+            width: 10px;
+            height: 14px;
+            border-radius: 50%;
+            background: #ff0000;
+            box-shadow: 0px 4px 10px #ff0000;
+            animation: flash 1.5s infinite alternate;
+        }
+
+        .light-bulb:nth-child(2n) {
+            background: #00ff00;
+            box-shadow: 0px 4px 10px #00ff00;
+            animation-delay: 0.4s;
+        }
+
+        .light-bulb:nth-child(3n) {
+            background: #ffff00;
+            box-shadow: 0px 4px 10px #ffff00;
+            animation-delay: 0.8s;
+        }
+
+        @keyframes flash {
+            0% { opacity: 0.3; transform: scale(0.9); }
+            100% { opacity: 1; transform: scale(1.1); }
+        }
+    </style>
 </head>
 <body>
+
+    <!-- Holiday Lights Garland -->
+    <div class="garland">
+        <div class="light-bulb"></div><div class="light-bulb"></div><div class="light-bulb"></div>
+        <div class="light-bulb"></div><div class="light-bulb"></div><div class="light-bulb"></div>
+        <div class="light-bulb"></div><div class="light-bulb"></div><div class="light-bulb"></div>
+        <div class="light-bulb"></div><div class="light-bulb"></div><div class="light-bulb"></div>
+        <div class="light-bulb"></div><div class="light-bulb"></div><div class="light-bulb"></div>
+    </div>
+
+    <!-- Snow Animation Canvas -->
+    <canvas id="snow-canvas"></canvas>
+
+    <!-- Interactive Control Buttons (Easter Eggs) -->
+    <div class="controls-bar">
+        <button class="control-btn" onclick="toggleTheme()" title="Toggle Day/Night Mode">🌙 Theme</button>
+        <button class="control-btn" onclick="triggerMusic()" title="Play Festive Jingle Effect">🎵 Jingle</button>
+        <button class="control-btn" onclick="summonSanta()" title="Summon Santa's Sleigh">🎅 Santa</button>
+    </div>
+
+    <!-- Header -->
     <header>
-        <h1>🎄 My Christmas Wishlist 2026 🎅</h1>
-        <p>Welcome to my holiday wishlist! Grab a hot chocolate and take a look.</p>
+        <h1>🎄 Christmas 2026 Wishlist 🎁</h1>
+        <p>A magical wishlist powered by GitHub Pages and holiday spirit!</p>
     </header>
 
+    <!-- Main Content -->
     <main class="container">
         <!-- Category 1 -->
         <section class="wish-category">
-            <h2>🎮 Tech & Gadgets</h2>
+            <h2>🎮 Tech & Cool Gadgets</h2>
             <ul>
                 <li>
-                    <span class="item-name">Wireless Noise-Canceling Headphones</span>
+                    <div class="item-left">
+                        <input type="checkbox" class="wish-checkbox">
+                        <span class="item-name">Wireless Noise-Canceling Headphones</span>
+                    </div>
                     <span class="priority high">High Priority</span>
                 </li>
                 <li>
-                    <span class="item-name">Mechanical Keyboard</span>
+                    <div class="item-left">
+                        <input type="checkbox" class="wish-checkbox">
+                        <span class="item-name">Custom Mechanical Keyboard</span>
+                    </div>
                     <span class="priority medium">Medium Priority</span>
                 </li>
             </ul>
@@ -30,14 +357,20 @@
 
         <!-- Category 2 -->
         <section class="wish-category">
-            <h2>📚 Books & Hobbies</h2>
+            <h2>📚 Code & Masterclasses</h2>
             <ul>
                 <li>
-                    <span class="item-name">Coding & Development Masterclass Book</span>
+                    <div class="item-left">
+                        <input type="checkbox" class="wish-checkbox">
+                        <span class="item-name">Advanced Full-Stack Engineering Guide</span>
+                    </div>
                     <span class="priority high">High Priority</span>
                 </li>
                 <li>
-                    <span class="item-name">Sci-Fi Novel Box Set</span>
+                    <div class="item-left">
+                        <input type="checkbox" class="wish-checkbox">
+                        <span class="item-name">Sci-Fi Masterpiece Hardcover Collection</span>
+                    </div>
                     <span class="priority low">Low Priority</span>
                 </li>
             </ul>
@@ -45,22 +378,157 @@
 
         <!-- Category 3 -->
         <section class="wish-category">
-            <h2>👕 Clothing & Cozy Items</h2>
+            <h2>☕ Cozy Essentials</h2>
             <ul>
                 <li>
-                    <span class="item-name">Cozy Oversized Hoodie</span>
+                    <div class="item-left">
+                        <input type="checkbox" class="wish-checkbox">
+                        <span class="item-name">Oversized Winter Hoodie</span>
+                    </div>
                     <span class="priority medium">Medium Priority</span>
                 </li>
                 <li>
-                    <span class="item-name">Insulated Travel Mug</span>
+                    <div class="item-left">
+                        <input type="checkbox" class="wish-checkbox">
+                        <span class="item-name">Smart Temperature-Control Mug</span>
+                    </div>
                     <span class="priority high">High Priority</span>
                 </li>
             </ul>
         </section>
+
+        <!-- Secret Easter Egg Banner -->
+        <div class="secret-banner" onclick="revealSecret()">
+            🎁 Click here for a secret holiday surprise! 🤫
+        </div>
     </main>
 
     <footer>
-        <p>Built with ❄️ and GitHub Pages</p>
+        <p>Built with ❄️, code, and lots of festive cheer for Christmas 2026!</p>
     </footer>
+
+    <!-- JavaScript for Animations and Easter Eggs -->
+    <script>
+        /* 1. Interactive Snowflake Animation Engine */
+        const canvas = document.getElementById('snow-canvas');
+        const ctx = canvas.getContext('2d');
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        const snowflakes = [];
+        const numFlakes = 75;
+
+        for (let i = 0; i < numFlakes; i++) {
+            snowflakes.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                radius: Math.random() * 3 + 1,
+                speed: Math.random() * 1 + 0.5,
+                wind: Math.random() * 0.5 - 0.25
+            });
+        }
+
+        function drawSnow() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = document.body.classList.contains('light-mode') ? 'rgba(100, 116, 139, 0.4)' : 'rgba(255, 255, 255, 0.7)';
+            ctx.beginPath();
+            for (let flake of snowflakes) {
+                ctx.moveTo(flake.x, flake.y);
+                ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2, true);
+            }
+            ctx.fill();
+            updateSnow();
+            requestAnimationFrame(drawSnow);
+        }
+
+        function updateSnow() {
+            for (let flake of snowflakes) {
+                flake.y += flake.speed;
+                flake.x += flake.wind;
+                if (flake.y > canvas.height) {
+                    flake.y = 0;
+                    flake.x = Math.random() * canvas.width;
+                }
+                if (flake.x > canvas.width) {
+                    flake.x = 0;
+                } else if (flake.x < 0) {
+                    flake.x = canvas.width;
+                }
+            }
+        }
+        drawSnow();
+
+        /* 2. Theme Toggle Easter Egg */
+        function toggleTheme() {
+            document.body.classList.toggle('light-mode');
+            const btn = document.querySelector('.control-btn');
+            if(document.body.classList.contains('light-mode')) {
+                btn.innerHTML = '☀️ Theme';
+            } else {
+                btn.innerHTML = '🌙 Theme';
+            }
+        }
+
+        /* 3. Audio Synth Jingle Easter Egg (No external mp3 needed!) */
+        function triggerMusic() {
+            try {
+                const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                const notes = [261.63, 293.66, 329.63, 349.23, 392.00, 440.00, 493.88, 523.25]; // C major scale
+                notes.forEach((freq, index) => {
+                    setTimeout(() => {
+                        let osc = audioCtx.createOscillator();
+                        let gain = audioCtx.createGain();
+                        osc.type = 'triangle';
+                        osc.frequency.value = freq;
+                        gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+                        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.3);
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.start();
+                        osc.stop(audioCtx.currentTime + 0.3);
+                    }, index * 150);
+                });
+            } catch(e) {
+                console.log("Audio not supported or blocked.");
+            }
+        }
+
+        /* 4. Santa Sleigh Popup Easter Egg */
+        function summonSanta() {
+            const santa = document.createElement('div');
+            santa.innerHTML = '🛷✨🎅🦌🦌';
+            santa.style.position = 'fixed';
+            santa.style.top = '15%';
+            santa.style.left = '-150px';
+            santa.style.fontSize = '2.5rem';
+            santa.style.zIndex = '1000';
+            santa.style.transition = 'left 4s linear';
+            document.body.appendChild(santa);
+
+            setTimeout(() => {
+                santa.style.left = '110vw';
+            }, 100);
+
+            setTimeout(() => {
+                santa.remove();
+            }, 4200);
+        }
+
+        /* 5. Secret Message Alert Easter Egg */
+        function revealSecret() {
+            const secrets = [
+                "🎄 Fun Fact: Code compilation errors on Christmas eve don't count towards your bug quota! ❄️",
+                "🎅 Santa's favorite IDE is VS Code with a snowy theme extension! 💻",
+                "⭐ You've unlocked the ultimate holiday spirit! May your builds pass and your gifts be awesome! 🎁"
+            ];
+            const randomSecret = secrets[Math.floor(Math.random() * secrets.length)];
+            alert(randomSecret);
+        }
+    </script>
 </body>
 </html>
